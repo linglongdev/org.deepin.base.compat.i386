@@ -1,0 +1,1 @@
+# org.deepin.base.compat.i386
