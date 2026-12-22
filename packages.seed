@@ -1,0 +1,86 @@
+# SPDX-FileCopyrightText: 2026 UnionTech Software Technology Co., Ltd.
+#
+# SPDX-License-Identifier: LGPL-3.0-or-later
+#
+# Seed packages for the org.deepin.base.compat.i386 extension.
+#
+# The list mirrors what Steam's 32-bit payload (and the games it launches)
+# actually needs at runtime: the loader and C/C++ runtime, the X11 client
+# stack, the 32-bit OpenGL/EGL/GLES/Vulkan stack with Mesa's DRI drivers,
+# audio, and the desktop integration libraries Steam's bundled GTK UI and
+# pressure-vessel probe rely on.
+#
+# Dependencies are expanded recursively by tools/resolve-deps.py; do not add
+# entries that only appear as dependencies of another seed unless the runtime
+# really links against them directly (a seed documents intent, the lock file
+# documents the closure).
+
+# C runtime and loader (ld-linux.so.2 lives here)
+libc6
+libgcc-s1
+libstdc++6
+
+# Core libraries every 32-bit game links against
+zlib1g
+liblzma5
+libzstd1
+libbz2-1.0
+libexpat1
+libglib2.0-0
+libpcre2-8-0
+
+# X11 client stack
+libx11-6
+libxext6
+libxrender1
+libxrandr2
+libxfixes3
+libxi6
+libxcursor1
+libxinerama1
+libxcomposite1
+libxdamage1
+libxss1
+libxtst6
+libxxf86vm1
+libxshmfence1
+libxkbcommon0
+libxcb1
+
+# OpenGL / EGL / GLES / Vulkan (32-bit drivers for 32-bit games)
+libglvnd0
+libglx0
+libegl1
+libgl1
+libopengl0
+libgles2
+libglapi-mesa
+libglx-mesa0
+libegl-mesa0
+libgl1-mesa-dri
+libgbm1
+libdrm2
+mesa-vulkan-drivers
+libvulkan1
+
+# Audio
+libasound2
+libpulse0
+libopenal1
+
+# Desktop integration used by Steam's GTK UI and the hosted games
+libgtk-3-0
+libgtk2.0-0
+libgdk-pixbuf-2.0-0
+libpango-1.0-0
+libcairo2
+libatk1.0-0
+libfontconfig1
+libfreetype6
+libdbus-1-3
+libudev1
+libnss3
+libnspr4
+libsqlite3-0
+libcups2
+libssl3
